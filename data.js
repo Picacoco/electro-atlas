@@ -3,9 +3,9 @@
    ART   id|name|city|first year (about)|scene|start with|note
    Year with ? : first date not found, "on record by" that year (from the source that names them)
    LINK  from>to|weight 1-5|kind|source|why     kind: d = documented, p = same people, blank = editor's reading */
-const CITY={"Düsseldorf":[51.2,6.8],"Tokyo":[35.7,139.7],"London":[51.5,-.1],"Detroit":[42.3,-83],"Munich":[48.1,11.6],"Dayton":[39.8,-84.2],"New York":[40.7,-74],"Boston":[42.4,-71.1],"San Francisco":[37.8,-122.4],"Los Angeles":[34,-118.2],"Miami":[25.8,-80.2],"Dallas":[32.8,-96.8],"Seattle":[47.6,-122.3],"Leeds":[53.8,-1.5],"Manchester":[53.5,-2.2],"Cornwall":[50.2,-5.2],"Glasgow":[55.9,-4.3],"Dublin":[53.3,-6.3],"The Hague":[52.1,4.3],"Rotterdam":[51.9,4.5],"Frankfurt":[50.1,8.7],"Jena":[50.9,11.6],"Hamburg":[53.6,10],"Berlin":[52.5,13.4],"Grenoble":[45.2,5.7],"Lyon":[45.8,4.8],"Strasbourg":[48.6,7.8],"Geneva":[46.2,6.1],"Turku":[60.5,22.3],"Helsinki":[60.2,24.9],"Gothenburg":[57.7,12],"Reykjavik":[64.1,-21.9],"Madrid":[40.4,-3.7],"Terrassa":[41.6,2],"Lugo":[43,-7.55],"French Alps":[45.4,6.6],"Lithuania":[55.2,23.9],"Santander":[43.46,-3.8],"Puertollano":[38.7,-4.1],"Huelva":[37.3,-6.9],"Malta":[35.9,14.5],"Medellín":[6.2,-75.6],"Sydney":[-33.9,151.2],"Melbourne":[-37.8,145],"UK":[52.6,-1.6],"Milan":[45.5,9.2],"Washington DC":[38.9,-77],"Florida":[28.2,-81.8],"Germany":[51.3,9.6],"Bognor Regis":[50.8,-.7],"Barcelona":[41.4,2.2],"Granada":[37.2,-3.6],"Málaga":[36.7,-4.4],"Zaragoza":[41.65,-.9],"A Coruña":[43.4,-8.4],"Pamplona":[42.8,-1.6],"León":[42.6,-5.6],"Valencia":[39.5,-.4],"Toronto":[43.7,-79.4],"Vienna":[48.2,16.4],"Ljubljana":[46.1,14.5],"Netherlands":[52.4,5.4],"Cologne":[50.9,7],"Nantes":[47.2,-1.6],"Edinburgh":[55.95,-3.2],"Brighton":[50.8,-.1]};
+const CITY={"Birmingham":[52.5,-1.9],"Sweden":[59.6,15.5],"Serbia":[44.2,20.8],"Japan":[36.5,138],"Chile":[-35.5,-71.4],"Finland":[62.5,26],"Croatia":[45.6,16.4],"Australia":[-30,145],"Russia":[56,42],"France":[46.6,2.4],"Düsseldorf":[51.2,6.8],"Tokyo":[35.7,139.7],"London":[51.5,-.1],"Detroit":[42.3,-83],"Munich":[48.1,11.6],"Dayton":[39.8,-84.2],"New York":[40.7,-74],"Boston":[42.4,-71.1],"San Francisco":[37.8,-122.4],"Los Angeles":[34,-118.2],"Miami":[25.8,-80.2],"Dallas":[32.8,-96.8],"Seattle":[47.6,-122.3],"Leeds":[53.8,-1.5],"Manchester":[53.5,-2.2],"Cornwall":[50.2,-5.2],"Glasgow":[55.9,-4.3],"Dublin":[53.3,-6.3],"The Hague":[52.1,4.3],"Rotterdam":[51.9,4.5],"Frankfurt":[50.1,8.7],"Jena":[50.9,11.6],"Hamburg":[53.6,10],"Berlin":[52.5,13.4],"Grenoble":[45.2,5.7],"Lyon":[45.8,4.8],"Strasbourg":[48.6,7.8],"Geneva":[46.2,6.1],"Turku":[60.5,22.3],"Helsinki":[60.2,24.9],"Gothenburg":[57.7,12],"Reykjavik":[64.1,-21.9],"Madrid":[40.4,-3.7],"Terrassa":[41.6,2],"Lugo":[43,-7.55],"French Alps":[45.4,6.6],"Lithuania":[55.2,23.9],"Santander":[43.46,-3.8],"Puertollano":[38.7,-4.1],"Huelva":[37.3,-6.9],"Malta":[35.9,14.5],"Medellín":[6.2,-75.6],"Sydney":[-33.9,151.2],"Melbourne":[-37.8,145],"UK":[52.6,-1.6],"Milan":[45.5,9.2],"Washington DC":[38.9,-77],"Florida":[28.2,-81.8],"Germany":[51.3,9.6],"Bognor Regis":[50.8,-.7],"Barcelona":[41.4,2.2],"Granada":[37.2,-3.6],"Málaga":[36.7,-4.4],"Zaragoza":[41.65,-.9],"A Coruña":[43.4,-8.4],"Pamplona":[42.8,-1.6],"León":[42.6,-5.6],"Valencia":[39.5,-.4],"Toronto":[43.7,-79.4],"Vienna":[48.2,16.4],"Ljubljana":[46.1,14.5],"Netherlands":[52.4,5.4],"Cologne":[50.9,7],"Nantes":[47.2,-1.6],"Edinburgh":[55.95,-3.2],"Brighton":[50.8,-.1]};
 const SCENE={roots:"Roots",ny:"New York and hip hop",west:"West Coast",south:"Miami bass and the South",detroit:"Detroit",uk:"UK and Ireland",nl:"Netherlands",de:"Germany and France",nordic:"Nordic",spain:"Spain",world:"Elsewhere"};
-const SRC={wiki:["Wikipedia: Electro","https://en.wikipedia.org/wiki/Electro_(music)"],techno:["Wikipedia: Techno","https://en.wikipedia.org/wiki/Techno"],wdrex:["Wikipedia: Drexciya","https://en.wikipedia.org/wiki/Drexciya"],rev:["Reverb: history of electro","https://reverb.com/news/a-not-so-brief-history-of-electro"],revd:["Reverb: Detroit techno city","https://reverb.com/news/how-a-diy-spirit-built-detroit-techno-city"],xlr:["XLR8R: Electro Everlasting","https://xlr8r.com/?p=5018"],ins:["Insomniac","https://www.insomniac.com/?p=11506"],metro:["Detroit Metro Times","https://www.metrotimes.com/arts/music-of-the-future-2172428/"],mix:["Mixmag: rise of electro","https://mixmag.net/feature/the-rise-and-rise-of-electro"],mix20:["Mixmag: 20 pre-00s tracks","https://mixmag.net/feature/the-20-best-pre-00s-electro-tracks"],mixaz:["Mixmag: A-Z of techno","https://mixmag.net/feature/things-you-need-to-know-techno"],hou:["Houston Chronicle","https://www.pressreader.com/usa/houston-chronicle-sunday/20220626/282686165908458"],jun:["Juno: Bass Invaders","https://www.juno.co.uk/reviews/2013/04/29/bass-invaders-the-next-wave-of-electro"],jun15:["Juno: Electro in 2015","https://www.juno.co.uk/junodaily/2015/04/24/separate-mind-state-of-the-nation-electro-in-2015"],junbd:["Juno: Boris Divider review","https://www.juno.co.uk/reviews/2014/05/13/boris-divider-deflectoratractor/"],ss:["Sound Shelter","https://www.soundshelter.net/blog/artists-like-drexciya"],rn:["The Ransom Note","https://www.theransomnote.com/?p=30841"],nts:["NTS: Anthony Rother","https://www.nts.live/artists/12323-anthony-rother"],ntsbd:["NTS: Boris Divider","https://www.nts.live/artists/54623-boris-divider"],msbd:["Boris Divider biography","https://myspace.com/borisdivider/bio"],o909:["909originals","https://909originals.com/2021/02/15/check-out-this-playlist-inspired-by-anthony-rothers-electro-breakdance-memories/"],rbma:["Red Bull Music Academy: I-F","https://www.redbullmusicacademy.com/lectures/i-f-body-language"],wlego:["Wikipedia, older version: Legowelt","https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/Legowelt.html"],igl:["Igloo Magazine","https://igloomag.com/reviews/client-03-sense-combiner-cultivated-electronics"],qlego:["Qobuz: Legowelt","https://www.qobuz.com/be-nl/interpreter/legowelt/24190"],lfm:["Last.fm: Luke Eargoggle","https://www.last.fm/music/Luke+Eargoggle"],lfmd:["Last.fm: DynArec","https://www.last.fm/music/DynArec"],ed2:["Elektro Domésticos 2","https://alekstark.bandcamp.com/album/alek-stark-presents-elektro-domesticos-2"],dgd:["Discogs: Gerald Donald","https://www.discogs.com/artist/202454-Gerald-Donald"],djs:["Discogs: James Stinson","https://www.discogs.com/artist/202453-James-Stinson"],dat:["Discogs: Abstract Thought","https://www.discogs.com/artist/91970-Abstract-Thought"],dnr:["Discogs: NRSB-11","https://www.discogs.com/artist/2636267-NRSB-11"],dge:["Discogs: Gedankenexperiment","https://www.discogs.com/artist/2085206-Gedankenexperiment"],dcf:["Discogs: Cisco Ferreira","https://www.discogs.com/artist/14888-Cisco-Ferreira"],dkt:["Discogs: Keith Tucker","https://www.discogs.com/artist/8204-Keith-Tucker"],dax:["Discogs: Aux 88","https://www.discogs.com/artist/786-Aux-88"],raax:["RA: Aux 88","https://ra.co/dj/aux88"],dlc:["Discogs: Little Computer People","https://www.discogs.com/artist/4862-Little-Computer-People"],dlp:["Discogs: Lukas Pettersson","https://www.discogs.com/artist/699100-Lukas-Pettersson"],dam:["Discogs: Adam Lee Miller","https://www.discogs.com/artist/31608-Adam-Lee-Miller"],wlc:["Wikipedia: Le Car","https://en.wikipedia.org/wiki/Le_Car_(band)"],drl:["Drexciya Research Lab","http://drexciyaresearchlab.blogspot.com/2018/10/discography-2018.html"],finb:["Qobuz: Carl Finlow","https://www.qobuz.com/gb-en/interpreter/carl-finlow/597961"],wja:["Wikipedia: Juan Atkins","https://en.wikipedia.org/wiki/Juan_Atkins"],jj:["AllMusic: Jamie Jupitor","https://www.allmusic.com/artist/jamie-jupitor-mn0001349510"],exi:["El Garaje de Frank: The Exaltics","https://elgarajedefrank.es/en/interview-the-exaltics/"],was:["Word and Sound: The Exaltics","https://wordandsound.net/release/148135-SOM54-Das-Heise-Experiment-10-Years-Anniversary"],wdmx:["Wikipedia: DMX Krew","https://en.wikipedia.org/wiki/DMX_Krew"],wif:["Wikipedia: I-F","https://en.wikipedia.org/wiki/I-F"],ama:["AllMusic: The Advent","https://www.allmusic.com/artist/mn0000035093"],ed1:["Discogs: Elektro Domésticos, 1998","https://www.discogs.com/release/154674-Various-Elektro-Dom%C3%A9sticos"],dkoa:["Discogs: Koa","https://www.discogs.com/artist/205034-Koa"],dah:["Discogs: Annie Hall","https://www.discogs.com/artist/857504-Annie-Hall"],peew:["Tecno Pop Dance Disco: Uni-Mate","https://tecnopopymasaragon.blogspot.com/2013/08/uni-mate-ineditos-1999-2005.html"],mars:["Mars Frequency Records","https://marsfrequency.com/"],dbd:["Discogs: Boris Divider","https://www.discogs.com/artist/48555-Boris-Divider"],mic:["Microm Records","https://micromrecords.bandcamp.com/album/mecanizados-colomer-trabajos-de-precisi-n"],asp:["Aspecto Humano: Cuentos Futuros","https://aspectohumano.bandcamp.com/album/ah013-various-cuentos-futuros"],fast:["Fast 01, Melting Pot","https://www.meltingpot-records.net/producto/substrate-foundation-fast-01/"],d91:["Distrito 91 catalogue","https://distrito91.bandcamp.com/music"],eyr:["Electrónica & Roll: Fabio Vinuesa","http://www.electronicaandroll.com/2021/12/fabio-vinuesa-auto-programacion-electro.html"],omb:["Ombra Festival 2025","https://ombrafestival.com/artistes-2025-final/"],rads:["RA: Dani Surco","https://ra.co/dj/danisurco/past-events"],waf:["Word and Sound: KafkaCtrl","https://wordandsound.net/release/149450-D91009-KafkaCtrl-The-Lost-Intruder"],cs:["Contacto Sintético: Spanish producers thread","https://contactosintetico.foroactivo.com/t112-cuantos-producteros-de-electro-hay-en-espana"],csh:["Contacto Sintético: Alek Stark post","https://contactosintetico.foroactivo.com/t283-alek-stark-pre-highway-to-disko-picture-disc"],chain:["Chain D.L.K.: Dark Vektor interview","https://www.chaindlk.com/interviews/dark-vektor/"],en83:["EN83: Electro en España","https://www.en83music.com/electro-en-espana"],hisp:["Hispasonic forum thread","https://www.hispasonic.com/foros/electro/278861"],phinn:["pHinnWeb: Bass Junkie interview","http://phinnweb.org/5HT/interviews/bassjunkie/"],tbd:["Technobass: The Dexorcist","https://technobass.substack.com/p/the-dexorcist"],ukf:["Jackal & Hyde biography","https://www.ukfestivalguides.com/artists/jackal-and-hyde/"],mnt:["Miami New Times: Exzakt","https://www.miaminewtimes.com/music/back-to-school-6347010/"],iv:["Wikipedia: Imatran Voima","https://en.wikipedia.org/wiki/Imatran_Voima_(band)"],igd:["Igloo: Dominance Electricity","https://igloomag.com/profiles/dominance-electricity-energy-of-bass-and-beat-label-profile"],ntspb:["NTS: Paul Blackford","https://www.nts.live/artists/24996-paul-blackford"],coda:["Transparent Sound biography","https://codamusic.me/artists/transparent-sound"],lfso:["Last.fm: Scape One","https://www.last.fm/music/Scape+One/Remix+Non+Stop"],bw:["Wikipedia: Bochum Welt","https://en.wikipedia.org/wiki/Bochum_Welt"],ntsu:["NTS: Univac","https://www.nts.live/artists/47756-univac"],lfdv:["Last.fm: Dark Vektor","https://www.last.fm/music/Dark+Vektor"],und:["Igloo: Undancel","https://igloomag.com/profiles/undancel-records-machined-in-malaga"],bcj:["Bandcamp Daily, July 2026","https://daily.bandcamp.com/best-electronic/the-best-electronic-music-on-bandcamp-july-2026"],mag:["Magnetic: best electro tracks","https://magneticmag.com/2026/12/the-best-electro-tracks-of-all-time/"],hag:["IamExpat: The Hague","https://www.iamexpat.nl/lifestyle/lifestyle-news/how-electronic-music-put-hague-world-map"],pod:["RA Podcast 976","https://podcastrex.com/shows/ra-podcast/ra976-sansibar"]};
+const SRC={fv1:["Discogs: False Vacuum","https://www.discogs.com/release/12570534-Heinrich-Mueller-False-Vacuum"],fv2:["Discogs: False Vacuum Vol 2","https://www.discogs.com/release/28269736-Heinrich-Mueller-False-Vacuum-Vol-2"],gs3:["Dominance Electricity: Global Surveyor Phase 3","https://dominanceelectricity.bandcamp.com/album/global-surveyor-phase-3"],gs4:["Dominance Electricity: Global Surveyor Phase 4","https://dominanceelectricity.bandcamp.com/album/global-surveyor-phase-4"],wiki:["Wikipedia: Electro","https://en.wikipedia.org/wiki/Electro_(music)"],techno:["Wikipedia: Techno","https://en.wikipedia.org/wiki/Techno"],wdrex:["Wikipedia: Drexciya","https://en.wikipedia.org/wiki/Drexciya"],rev:["Reverb: history of electro","https://reverb.com/news/a-not-so-brief-history-of-electro"],revd:["Reverb: Detroit techno city","https://reverb.com/news/how-a-diy-spirit-built-detroit-techno-city"],xlr:["XLR8R: Electro Everlasting","https://xlr8r.com/?p=5018"],ins:["Insomniac","https://www.insomniac.com/?p=11506"],metro:["Detroit Metro Times","https://www.metrotimes.com/arts/music-of-the-future-2172428/"],mix:["Mixmag: rise of electro","https://mixmag.net/feature/the-rise-and-rise-of-electro"],mix20:["Mixmag: 20 pre-00s tracks","https://mixmag.net/feature/the-20-best-pre-00s-electro-tracks"],mixaz:["Mixmag: A-Z of techno","https://mixmag.net/feature/things-you-need-to-know-techno"],hou:["Houston Chronicle","https://www.pressreader.com/usa/houston-chronicle-sunday/20220626/282686165908458"],jun:["Juno: Bass Invaders","https://www.juno.co.uk/reviews/2013/04/29/bass-invaders-the-next-wave-of-electro"],jun15:["Juno: Electro in 2015","https://www.juno.co.uk/junodaily/2015/04/24/separate-mind-state-of-the-nation-electro-in-2015"],junbd:["Juno: Boris Divider review","https://www.juno.co.uk/reviews/2014/05/13/boris-divider-deflectoratractor/"],ss:["Sound Shelter","https://www.soundshelter.net/blog/artists-like-drexciya"],rn:["The Ransom Note","https://www.theransomnote.com/?p=30841"],nts:["NTS: Anthony Rother","https://www.nts.live/artists/12323-anthony-rother"],ntsbd:["NTS: Boris Divider","https://www.nts.live/artists/54623-boris-divider"],msbd:["Boris Divider biography","https://myspace.com/borisdivider/bio"],o909:["909originals","https://909originals.com/2021/02/15/check-out-this-playlist-inspired-by-anthony-rothers-electro-breakdance-memories/"],rbma:["Red Bull Music Academy: I-F","https://www.redbullmusicacademy.com/lectures/i-f-body-language"],wlego:["Wikipedia, older version: Legowelt","https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/Legowelt.html"],igl:["Igloo Magazine","https://igloomag.com/reviews/client-03-sense-combiner-cultivated-electronics"],qlego:["Qobuz: Legowelt","https://www.qobuz.com/be-nl/interpreter/legowelt/24190"],lfm:["Last.fm: Luke Eargoggle","https://www.last.fm/music/Luke+Eargoggle"],lfmd:["Last.fm: DynArec","https://www.last.fm/music/DynArec"],ed2:["Elektro Domésticos 2","https://alekstark.bandcamp.com/album/alek-stark-presents-elektro-domesticos-2"],dgd:["Discogs: Gerald Donald","https://www.discogs.com/artist/202454-Gerald-Donald"],djs:["Discogs: James Stinson","https://www.discogs.com/artist/202453-James-Stinson"],dat:["Discogs: Abstract Thought","https://www.discogs.com/artist/91970-Abstract-Thought"],dnr:["Discogs: NRSB-11","https://www.discogs.com/artist/2636267-NRSB-11"],dge:["Discogs: Gedankenexperiment","https://www.discogs.com/artist/2085206-Gedankenexperiment"],dcf:["Discogs: Cisco Ferreira","https://www.discogs.com/artist/14888-Cisco-Ferreira"],dkt:["Discogs: Keith Tucker","https://www.discogs.com/artist/8204-Keith-Tucker"],dax:["Discogs: Aux 88","https://www.discogs.com/artist/786-Aux-88"],raax:["RA: Aux 88","https://ra.co/dj/aux88"],dlc:["Discogs: Little Computer People","https://www.discogs.com/artist/4862-Little-Computer-People"],dlp:["Discogs: Lukas Pettersson","https://www.discogs.com/artist/699100-Lukas-Pettersson"],dam:["Discogs: Adam Lee Miller","https://www.discogs.com/artist/31608-Adam-Lee-Miller"],wlc:["Wikipedia: Le Car","https://en.wikipedia.org/wiki/Le_Car_(band)"],drl:["Drexciya Research Lab","http://drexciyaresearchlab.blogspot.com/2018/10/discography-2018.html"],finb:["Qobuz: Carl Finlow","https://www.qobuz.com/gb-en/interpreter/carl-finlow/597961"],wja:["Wikipedia: Juan Atkins","https://en.wikipedia.org/wiki/Juan_Atkins"],jj:["AllMusic: Jamie Jupitor","https://www.allmusic.com/artist/jamie-jupitor-mn0001349510"],exi:["El Garaje de Frank: The Exaltics","https://elgarajedefrank.es/en/interview-the-exaltics/"],was:["Word and Sound: The Exaltics","https://wordandsound.net/release/148135-SOM54-Das-Heise-Experiment-10-Years-Anniversary"],wdmx:["Wikipedia: DMX Krew","https://en.wikipedia.org/wiki/DMX_Krew"],wif:["Wikipedia: I-F","https://en.wikipedia.org/wiki/I-F"],ama:["AllMusic: The Advent","https://www.allmusic.com/artist/mn0000035093"],ed1:["Discogs: Elektro Domésticos, 1998","https://www.discogs.com/release/154674-Various-Elektro-Dom%C3%A9sticos"],dkoa:["Discogs: Koa","https://www.discogs.com/artist/205034-Koa"],dah:["Discogs: Annie Hall","https://www.discogs.com/artist/857504-Annie-Hall"],peew:["Tecno Pop Dance Disco: Uni-Mate","https://tecnopopymasaragon.blogspot.com/2013/08/uni-mate-ineditos-1999-2005.html"],mars:["Mars Frequency Records","https://marsfrequency.com/"],dbd:["Discogs: Boris Divider","https://www.discogs.com/artist/48555-Boris-Divider"],mic:["Microm Records","https://micromrecords.bandcamp.com/album/mecanizados-colomer-trabajos-de-precisi-n"],asp:["Aspecto Humano: Cuentos Futuros","https://aspectohumano.bandcamp.com/album/ah013-various-cuentos-futuros"],fast:["Fast 01, Melting Pot","https://www.meltingpot-records.net/producto/substrate-foundation-fast-01/"],d91:["Distrito 91 catalogue","https://distrito91.bandcamp.com/music"],eyr:["Electrónica & Roll: Fabio Vinuesa","http://www.electronicaandroll.com/2021/12/fabio-vinuesa-auto-programacion-electro.html"],omb:["Ombra Festival 2025","https://ombrafestival.com/artistes-2025-final/"],rads:["RA: Dani Surco","https://ra.co/dj/danisurco/past-events"],waf:["Word and Sound: KafkaCtrl","https://wordandsound.net/release/149450-D91009-KafkaCtrl-The-Lost-Intruder"],cs:["Contacto Sintético: Spanish producers thread","https://contactosintetico.foroactivo.com/t112-cuantos-producteros-de-electro-hay-en-espana"],csh:["Contacto Sintético: Alek Stark post","https://contactosintetico.foroactivo.com/t283-alek-stark-pre-highway-to-disko-picture-disc"],chain:["Chain D.L.K.: Dark Vektor interview","https://www.chaindlk.com/interviews/dark-vektor/"],en83:["EN83: Electro en España","https://www.en83music.com/electro-en-espana"],hisp:["Hispasonic forum thread","https://www.hispasonic.com/foros/electro/278861"],phinn:["pHinnWeb: Bass Junkie interview","http://phinnweb.org/5HT/interviews/bassjunkie/"],tbd:["Technobass: The Dexorcist","https://technobass.substack.com/p/the-dexorcist"],ukf:["Jackal & Hyde biography","https://www.ukfestivalguides.com/artists/jackal-and-hyde/"],mnt:["Miami New Times: Exzakt","https://www.miaminewtimes.com/music/back-to-school-6347010/"],iv:["Wikipedia: Imatran Voima","https://en.wikipedia.org/wiki/Imatran_Voima_(band)"],igd:["Igloo: Dominance Electricity","https://igloomag.com/profiles/dominance-electricity-energy-of-bass-and-beat-label-profile"],ntspb:["NTS: Paul Blackford","https://www.nts.live/artists/24996-paul-blackford"],coda:["Transparent Sound biography","https://codamusic.me/artists/transparent-sound"],lfso:["Last.fm: Scape One","https://www.last.fm/music/Scape+One/Remix+Non+Stop"],bw:["Wikipedia: Bochum Welt","https://en.wikipedia.org/wiki/Bochum_Welt"],ntsu:["NTS: Univac","https://www.nts.live/artists/47756-univac"],lfdv:["Last.fm: Dark Vektor","https://www.last.fm/music/Dark+Vektor"],und:["Igloo: Undancel","https://igloomag.com/profiles/undancel-records-machined-in-malaga"],bcj:["Bandcamp Daily, July 2026","https://daily.bandcamp.com/best-electronic/the-best-electronic-music-on-bandcamp-july-2026"],mag:["Magnetic: best electro tracks","https://magneticmag.com/2026/12/the-best-electro-tracks-of-all-time/"],hag:["IamExpat: The Hague","https://www.iamexpat.nl/lifestyle/lifestyle-news/how-electronic-music-put-hague-world-map"],pod:["RA Podcast 976","https://podcastrex.com/shows/ra-podcast/ra976-sansibar"]};
 const ART=`kraftwerk|Kraftwerk|Düsseldorf|1970|roots|Numbers|The source. Trans-Europe Express and Numbers supplied the melody and the beat that Planet Rock rebuilt.
 ymo|Yellow Magic Orchestra|Tokyo|1978|roots|Riot in Lagos (Ryuichi Sakamoto)|Among the first groups to build records around the TR-808. Sakamoto's 1980 solo track already sounds like electro.
 numan|Gary Numan|London|1979|roots|Cars|Cold synth lines that crossed over to American radio and breakers.
@@ -188,7 +188,7 @@ cyberdom|Cyberdom|Barcelona|2026?|spain||Barcelona electro.
 gravedad|Gravedad Cinética|Barcelona|2024?|spain|Sunrise|Barcelona electro.
 raphlex|Raphlex|Málaga|2024?|spain||Founder of Undancel.
 geon|Geon|Málaga|2012?|spain||Málaga electro.
-calagad|Calagad 13|Granada|2012?|spain||Granada electro.
+calagad|Calagad 13|Granada|2011?|spain||Granada electro.
 korrupted|Korrupted Brothers|Pamplona|2012?|spain||From the Dialecto Periférico circle.
 vema|Vema Diodes|Pamplona|2026?|spain||From Cornellà, now tied to Pamplona.
 komatssu|Komatssu|Pamplona|2026?|spain||On Undancel's third record.
@@ -275,7 +275,38 @@ hippaly|Hippaly|Madrid?|1998|spain|Planeta Hippaly|On the first Elektro Domésti
 carlitos|Carlito's Circus|Madrid?|1998|spain|Tamagotchi Is Dying Slowly|On the first Elektro Domésticos.
 arcade|Arcade|Madrid?|1998|spain|Júpiter (El Lugar Es Fenómeno)|On the first Elektro Domésticos.
 supercine|Supercinexcene|Madrid?|1998|spain|Elektro Dos (with Optimus Beat)|On the first Elektro Domésticos, and released on Tu Pierdes.
-daughter|Daughter Produkt|Detroit|2017|detroit|Direction Asymmetry|Gerald Donald with Annie Hall: a direct line from Drexciya to Madrid.`.split("\n").map(l=>{const[id,name,city,year,scene,track,note]=l.split("|");return{id,name,city:city.replace("?",""),cq:city.endsWith("?"),year:parseInt(year),by:year.endsWith("?"),scene,track,note}});
+daughter|Daughter Produkt|Detroit|2017|detroit|Direction Asymmetry|Gerald Donald with Annie Hall: a direct line from Drexciya to Madrid.
+ems|E.M.S. (Electro Music Specialists)|New York|2003?|ny|Close Encounters|On the Satamile label, New York.
+freezie|Freezie Freekie|New York|2003?|ny|Flow|On the Satamile label, New York.
+bolz|Bolz Bolz|Germany|2003?|de||On the Satamile label.
+airlock|Airlocktronics|Germany|2003?|de||On the Satamile label.
+sirreal|Sir Real|Birmingham|2001?|uk|Distant Sun|Nel Spragg. In Dave Clarke's World Service mix.
+blotnik|Blotnik Brothers|Sweden|2005?|nordic|Ergo|On Satamile and in Dave Clarke's World Service 2.
+mesak|Mesak|Turku|2010?|nordic|M-Power|One half of Mr Velcro Fastener.
+middlemen|Middle Men|London|2010?|uk|Space Quest|Bass Junkie with Jim Kneen.
+lektroid|LektroiD|UK|2010?|uk|Modular|Also half of Energy Principle.
+keenk|Keen K|Germany|2010?|de|Nozomi|On the Global Surveyor series.
+dibuz|Dibu-Z|Germany|2018?|de|Remote View|On the Dominance Electricity label.
+kalson|Kalson|Serbia|2010?|world|Waiting in the Valley|On the Dominance Electricity label.
+adj|ADJ|UK|2008?|uk|Another Level|Runs Pyramid Transmissions.
+junq|Junq|Brighton|2008?|uk|From Below|Acid and electro.
+fleck|Fleck E.S.C.|Japan|2018?|world|Phase 4|On Global Surveyor Phase 4.
+visonia|Visonia|Chile|2018?|world|Nausicaa|On Global Surveyor Phase 4.
+pixl|Pi-xl|Madrid?|2018?|spain|Disciplinary Action (Remix)|On Global Surveyor Phase 4.
+amperclap|Amper Clap|Madrid?|2018?|spain|Desolation (Robyrt Hecht Remix)|On Global Surveyor Phase 4.
+rauschen|Rauschenmaschine|Finland|2018?|nordic||On Global Surveyor Phase 4.
+nter|N-Ter|Croatia|2012?|world|Agram Sunrise|On The Electro Compendium and Global Surveyor Phase 4.
+patronen|Patronen|Netherlands|2018?|nl|Zukunft Flug|On Global Surveyor Phase 4.
+tekkazula|Tekkazula|UK|2018?|uk|Enya|Mazzula and Tekkas.
+wilx|Wilx|UK|2018?|uk|Vengonost|On Global Surveyor Phase 4.
+casimir|Blake Casimir|UK|2018?|uk|At the Outer Sector|On Global Surveyor Phase 4.
+tyraell|Tyraell|Australia|2018?|world|Paleocontact|On Global Surveyor Phase 4.
+lowsat|Low Orbit Satellite|Russia|2018?|world|Projected Memories|On Global Surveyor Phase 4.
+heliopause|Heliopause|Germany|2018?|de|Electro City|Dynamik Bass System with Detroit's AUX 88.
+kartell|Franck Kartell|France|2013?|de|Electro Music|One of the French Dissidents, with DynArec, Umwelt and Jauzas the Shining.
+jauzas|Jauzas the Shining|France|2015?|de|Love Indecent|One of the French Dissidents. Remixed by Heinrich Mueller.
+w1b0|w1b0|Netherlands|2013?|nl|Main Squeeze|On the Bass Agenda label and its Dutch electro compilation.
+rxmode|RXmode|Netherlands|2015?|nl|Tears|On the Bass Agenda label and its Dutch electro compilation.`.split("\n").map(l=>{const[id,name,city,year,scene,track,note]=l.split("|");return{id,name,city:city.replace("?",""),cq:city.endsWith("?"),year:parseInt(year),by:year.endsWith("?"),scene,track,note}});
 const LINK=`kraftwerk>ymo|2
 kraftwerk>numan|2
 moroder>ymo|2
@@ -359,7 +390,7 @@ kraftwerk>aux88|4|d|hou|Described as post-Kraftwerk rhythms
 cybotron>aux88|4|d|jun|Listed among the acts that followed Clear
 model500>aux88|3
 dynamix>aux88|3
-aux88>dijital|4|d|rev|Shared the Direct Beat label
+aux88>dijital|4|r|rev|Shared the Direct Beat label
 ur>dijital|2
 drexciya>ultradyne|3
 ur>ultradyne|2
@@ -395,7 +426,7 @@ lfo>autechre|2
 kraftwerk>autechre|2
 kraftwerk>aphex|2
 model500>aphex|2
-aphex>dmxkrew|3|d|xlr|Released on Rephlex
+aphex>dmxkrew|3|r|xlr|Released on Rephlex
 kraftwerk>dmxkrew|3
 egyptian>dmxkrew|3
 newcleus>dmxkrew|2
@@ -461,15 +492,15 @@ ur>exaltics|4|d|xlr|Says he was addicted, and began making music
 doppler>exaltics|4|d|jun15|Shares the same dystopian feeling
 drexciya>hauff|4|d|mix|"My first big discovery was Drexciya"
 stingray>hauff|3|d|mix|Found him through Drexciya, around 2009
-exaltics>hauff|2|d|jun15|Released on Solar One Music
+exaltics>hauff|2|r|jun15|Released on Solar One Music
 if>hauff|2
 drexciya>objekt|2
 autechre>objekt|2
-sync24>privacy|2|d|rev|Released on Cultivated Electronics
+sync24>privacy|2|r|rev|Released on Cultivated Electronics
 drexciya>privacy|2
 if>privacy|2
 kraftwerk>hacker|3
-doppler>hacker|3
+doppler>hacker|3|d|fv1|Gerald Donald remixed Fadin' Away as Heinrich Mueller
 moroder>hacker|2
 drexciya>umwelt|3
 ur>umwelt|3
@@ -485,7 +516,7 @@ kraftwerk>blastromen|3
 rother>blastromen|3
 drexciya>morphology|4
 model500>morphology|2
-sync24>morphology|2|d|rev|Released on Cultivated Electronics
+sync24>morphology|2|r|rev|Released on Cultivated Electronics
 aphex>volruptus|2
 rother>volruptus|2
 drexciya>volruptus|2
@@ -501,13 +532,13 @@ egyptian>alekstark|2
 kraftwerk>darkvektor|3
 bambaataa>darkvektor|3
 dynamix>darkvektor|2
-alekstark>darkvektor|2|d|ed2|On Elektro Domésticos 2
+alekstark>darkvektor|2|r|ed2|On Elektro Domésticos 2
 bambaataa>negocius|3
 egyptian>negocius|2
-alekstark>negocius|3|d|ed2|On Elektro Domésticos 2
+alekstark>negocius|3|r|ed2|On Elektro Domésticos 2
 drexciya>annie|2
 autechre>annie|3
-alekstark>annie|2|d|ed2|On Elektro Domésticos 2
+alekstark>annie|2|r|ed2|On Elektro Domésticos 2
 drexciya>filmmaker|2
 hacker>filmmaker|2
 godfather>jensen|3
@@ -570,7 +601,7 @@ maggotron>soulodd|2
 autechre>soulodd|3
 bambaataa>djclarke|2
 aux88>djclarke|2
-aux88>willweb|3|d|rev|Shared the Direct Beat label
+aux88>willweb|3|r|rev|Shared the Direct Beat label
 aux88>posatronix|4|p|dax|William "BJ" Smith, who joined Aux 88 in 1995
 if>pametex|2
 pametex>legowelt|3|d|wlego|A mentor around the Bunker office
@@ -616,7 +647,7 @@ bassjunkie>imatran|2|d|phinn|Recorded Quad City together
 dynamix>exzakt|4
 rother>exzakt|3|d|mnt|Partners in Netzwerk Florida
 jackal>exzakt|3|d|mnt|Recorded I Am the Enemy together
-exzakt>jensen|2|d||Released on Monotone
+exzakt>jensen|2|r||Released on Monotone
 if>orgue|3
 legowelt>orgue|3|d|qlego|Regular collaborators
 if>dexter|2
@@ -647,7 +678,7 @@ sbassship>dbs|2|d|igd|First album came out on Dominance Electricity
 drexciya>alpha606|3
 gosub>alpha606|2
 if>gehm|2
-exaltics>gehm|2|d|jun15|Released on Solar One Music
+exaltics>gehm|2|r|jun15|Released on Solar One Music
 if>novamen|3
 if>cosmicforce|2
 drexciya>cosmicforce|2
@@ -660,17 +691,17 @@ sbles>darkvektor|5|p|lfdv|Ivan Arnau was a member
 kraftwerk>sbles|2
 bambaataa>downrocks|3
 newcleus>downrocks|3
-alekstark>downrocks|3|d|cs|Released on Headspin, the electro sub-label Stark proposed
-alekstark>splitdj|1|d|ed1|Shared the first Elektro Domésticos
+alekstark>downrocks|3|r|cs|Released on Headspin, the electro sub-label Stark proposed
+alekstark>splitdj|1|r|ed1|Shared the first Elektro Domésticos
 rother>sdf|2
-alekstark>sdf|1|d|ed2|On Elektro Domésticos 2
+alekstark>sdf|1|r|ed2|On Elektro Domésticos 2
 kraftwerk>unimate|2
-alekstark>unimate|1|d|ed2|On Elektro Domésticos 2
+alekstark>unimate|1|r|ed2|On Elektro Domésticos 2
 unimate>djhash|2
-alekstark>djhash|1|d|ed2|On Elektro Domésticos 2
-alekstark>replicante|1|d|ed2|On Elektro Domésticos 2
+alekstark>djhash|1|r|ed2|On Elektro Domésticos 2
+alekstark>replicante|1|r|ed2|On Elektro Domésticos 2
 darkvektor>replicante|1
-alekstark>synthalien|1|d|ed2|On Elektro Domésticos 2
+alekstark>synthalien|1|r|ed2|On Elektro Domésticos 2
 drexciya>boddika|3
 aux88>boddika|1
 drexciya>vc118a|3
@@ -691,19 +722,19 @@ sdf>geon|1
 sdf>calagad|2
 darkvektor>korrupted|1
 univac>vema|1
-raphlex>vema|1|d|und|On the Undancel label
+raphlex>vema|1|r|und|On the Undancel label
 vema>komatssu|1
-raphlex>komatssu|1|d|und|On the Undancel label
-raphlex>lefrenk|1|d|und|On the Undancel label
+raphlex>komatssu|1|r|und|On the Undancel label
+raphlex>lefrenk|1|r|und|On the Undancel label
 synthalien>lefrenk|1
 synthalien>robotcity|1
 divider>electrogena|1
 darkvektor>wavelet|1
 jarre>darkvektor|3|d|chain|He got a Jarre tape at the age of eight
 wunsch>masa|5|p|cs|Christian Wünsch in both
-alekstark>neonwerk|3|d|csh|Released on Headspin, the electro sub-label Stark proposed
-alekstark>koa|3|d|csh|Released on Headspin, the electro sub-label Stark proposed
-alekstark>sace2|3|d|csh|Released on Headspin, the electro sub-label Stark proposed
+alekstark>neonwerk|3|r|csh|Released on Headspin, the electro sub-label Stark proposed
+alekstark>koa|3|r|csh|Released on Headspin, the electro sub-label Stark proposed
+alekstark>sace2|3|r|csh|Released on Headspin, the electro sub-label Stark proposed
 alekstark>groof|2|d|cs|Shared a Khosmaker track
 darkvektor>seek|5|p|chain|Ivan Arnau in both
 downrocks>seek|1|d|chain|Appeared on a Seek 2012 release
@@ -712,40 +743,40 @@ divider>mcc|5|p|dbd|Boris Divider in both
 kraftwerk>wunsch|1
 sdf>synthesized|1
 bambaataa>mission|3
-alekstark>nfecto|1|d|ed1|Shared the first Elektro Domésticos
-alekstark>spanishrobots|1|d|ed2|On Elektro Domésticos 2
-alekstark>freezerockers|1|d|ed2|On Elektro Domésticos 2
-alekstark>activist|1|d|ed2|On Elektro Domésticos 2
-alekstark>vagon|1|d|ed2|On Elektro Domésticos 2
-alekstark>fastliner|1|d|ed2|On Elektro Domésticos 2
-alekstark>zuples|1|d|ed2|On Elektro Domésticos 2
-alekstark>ocp|1|d|ed2|On Elektro Domésticos 2
-alekstark>mokhardo|1|d|ed2|On Elektro Domésticos 2
-alekstark>atom|1|d|ed2|On Elektro Domésticos 2
-alekstark>jslop|1|d|ed2|On Elektro Domésticos 2
-alekstark>gallardo|1|d|ed2|On Elektro Domésticos 2
-alekstark>shorai|1|d|ed2|On Elektro Domésticos 2
-alekstark>mauri|1|d|ed2|On Elektro Domésticos 2
-alekstark>icebreaker|1|d|ed2|On Elektro Domésticos 2
-alekstark>meka|1|d|ed2|On Elektro Domésticos 2
+alekstark>nfecto|1|r|ed1|Shared the first Elektro Domésticos
+alekstark>spanishrobots|1|r|ed2|On Elektro Domésticos 2
+alekstark>freezerockers|1|r|ed2|On Elektro Domésticos 2
+alekstark>activist|1|r|ed2|On Elektro Domésticos 2
+alekstark>vagon|1|r|ed2|On Elektro Domésticos 2
+alekstark>fastliner|1|r|ed2|On Elektro Domésticos 2
+alekstark>zuples|1|r|ed2|On Elektro Domésticos 2
+alekstark>ocp|1|r|ed2|On Elektro Domésticos 2
+alekstark>mokhardo|1|r|ed2|On Elektro Domésticos 2
+alekstark>atom|1|r|ed2|On Elektro Domésticos 2
+alekstark>jslop|1|r|ed2|On Elektro Domésticos 2
+alekstark>gallardo|1|r|ed2|On Elektro Domésticos 2
+alekstark>shorai|1|r|ed2|On Elektro Domésticos 2
+alekstark>mauri|1|r|ed2|On Elektro Domésticos 2
+alekstark>icebreaker|1|r|ed2|On Elektro Domésticos 2
+alekstark>meka|1|r|ed2|On Elektro Domésticos 2
 drexciya>vinuesa|4|d|eyr|James Stinson is called a lasting inspiration
 cybotron>vinuesa|3|d|eyr|Named as a reference
-divider>vinuesa|2|d|d91|Released on, and mastered records for, Distrito 91
-vinuesa>aquatrax|3|d|d91|Released on Distrito 91
-vinuesa>hoax|3|d|d91|Released on Distrito 91
-vinuesa>allumynd|3|d|d91|Released on Distrito 91
-vinuesa>kafka|2|d|d91|Released on Distrito 91
+divider>vinuesa|2|r|d91|Released on, and mastered records for, Distrito 91
+vinuesa>aquatrax|3|r|d91|Released on Distrito 91
+vinuesa>hoax|3|r|d91|Released on Distrito 91
+vinuesa>allumynd|3|r|d91|Released on Distrito 91
+vinuesa>kafka|2|r|d91|Released on Distrito 91
 drexciya>kafka|1
-vinuesa>subliminal|2|d|d91|Released on Distrito 91
-vinuesa>surco|3|d|rads|Part of the Distrito 91 collective
-vinuesa>grief|3|d|omb|Part of the Distrito 91 collective
-vinuesa>hcor|2|d|rads|Played the collective's sixth anniversary
-negocius>colomer|3|d|mic|Released on Microm, Negocius Man's label
+vinuesa>subliminal|2|r|d91|Released on Distrito 91
+vinuesa>surco|3|r|rads|Part of the Distrito 91 collective
+vinuesa>grief|3|r|omb|Part of the Distrito 91 collective
+vinuesa>hcor|2|r|rads|Played the collective's sixth anniversary
+negocius>colomer|3|r|mic|Released on Microm, Negocius Man's label
 darkvektor>colomer|2|d|asp|Shared Cuentos Futuros, and later Fast 01
 kraftwerk>colomer|2
 darkvektor>florida|1|d|asp|Shared Cuentos Futuros
-florida>siarem|1|d|asp|Released on Aspecto Humano
-florida>gravedad|1|d|asp|Released on Aspecto Humano
+florida>siarem|1|r|asp|Released on Aspecto Humano
+florida>gravedad|1|r|asp|Released on Aspecto Humano
 synthalien>slit|1|d|fast|Shared Fast 01
 clarence>drexciya|4|p|djs|James Stinson in both
 glassdomain>drexciya|4|p|dgd|Gerald Donald in both
@@ -792,7 +823,7 @@ dexorcist>kronos|5|p|tbd|Simon Brown in both
 kronos>gods|4|p|tbd|The same two people
 advent>torai|3|p|dcf|Family: Cisco Ferreira's nephew
 advent>zein|5|p|ama|Father and son made a record together
-advent>abstract|2|d|drl|Released on Kombination Research
+advent>abstract|2|r|drl|Released on Kombination Research
 rother>lcp|5|p|dlc|Anthony Rother
 rother>netzwerk|5|p|mnt|Anthony Rother in both
 exzakt>netzwerk|5|p|mnt|Larry McCormick in both
@@ -812,18 +843,48 @@ bambaataa>neonwerk|2
 doppler>daughter|4|p|dah|Gerald Donald in both
 annie>daughter|5|p|dah|Annie Hall in both
 darkvektor>mauri|2|d||Recorded We Are Misunderstood together in 2023
-cosmic>lefrenk|2|d|mars|Released on Mars Frequency
-cosmic>slit|2|d|mars|Released on Mars Frequency
+cosmic>lefrenk|2|r|mars|Released on Mars Frequency
+cosmic>slit|2|r|mars|Released on Mars Frequency
 downrocks>splitdj|2|d||Made A Split Hazard together in 2008
 bambaataa>zetaes|2
 kraftwerk>arcade|1
-alekstark>zetaes|1|d|ed1|Shared the first Elektro Domésticos
-alekstark>teen|1|d|ed1|Shared the first Elektro Domésticos
-alekstark>hippaly|1|d|ed1|Shared the first Elektro Domésticos
-alekstark>carlitos|1|d|ed1|Shared the first Elektro Domésticos
-alekstark>arcade|1|d|ed1|Shared the first Elektro Domésticos
-alekstark>supercine|1|d|ed1|Shared the first Elektro Domésticos`.split("\n").map(l=>{const[p,w,k,src,why]=l.split("|"),[a,b]=p.split(">");return{a,b,w:+w,w0:+w,k:k||"",src:src||"",why:why||""}});
+alekstark>zetaes|1|r|ed1|Shared the first Elektro Domésticos
+alekstark>teen|1|r|ed1|Shared the first Elektro Domésticos
+alekstark>hippaly|1|r|ed1|Shared the first Elektro Domésticos
+alekstark>carlitos|1|r|ed1|Shared the first Elektro Domésticos
+alekstark>arcade|1|r|ed1|Shared the first Elektro Domésticos
+alekstark>supercine|1|r|ed1|Shared the first Elektro Domésticos
+velcro>mesak|4|p|gs3|One half of Mr Velcro Fastener
+bassjunkie>middlemen|5|p|gs4|Bass Junkie with Jim Kneen
+dbs>heliopause|4|p|gs4|Dynamik Bass System with AUX 88
+aux88>heliopause|4|p|gs4|Dynamik Bass System with AUX 88
+doppler>alekstark|2|d|fv1|Gerald Donald remixed Halo 8 as Heinrich Mueller
+doppler>jauzas|2|d|fv2|Gerald Donald remixed Bohrium 274 as Heinrich Mueller`.split("\n").map(l=>{const[p,w,k,src,why]=l.split("|"),[a,b]=p.split(">");return{a,b,w:+w,w0:+w,k:k||"",src:src||"",why:why||""}});
 /* Named in the forums and guides, but city, date or lineage not confirmed yet */
-const WAIT="Mandroid,Manasyt,Volsoc,Hydraulix,Letroset,Sir Real,Volum,Keen K,Dr. Schmidt,MAS 2008,TRV,AS1,Bitstream,Datassette,Fleck E.S.C.,ADJ,Dez Williams,Mat Carter,Si Begg,Bolz Bolz,Electro Music Specialists,Autonomous Bass Heads,Invisibles Rockers Crew,Blotnik Brothers,Komarken Electronics,Robodrum,Kalson,Dibu-Z,Nail,Visonia,Andrew Red Hand,Anti Gravity Device,Kosmic Light Force,Nasty Boxes,Funkmaster Ozone,ReKab,Gesloten Cirkel,Lost Trax,Djedjotronic,Locked Club,Pip Williams,Koova,Ideograma,David Pasajero,Óscar LP,Radikal Komcept,Sentex,RTMN,DJ Elektra,Carlos Native,Irrational Language,Promising/Youngster,Pablo León,Aquatech,ArD2,B.A.S. Madrid,The Bandit,Black I.C.E.,Classic Decay,Crew Balance,Divaxonic,DJ Muerto,DJ Potas,Dr. Smoke,Ekis,Eduardo de la Calle,Electro Garden Conoly,Eleztrik Body,Javier Morillas,Lezpaziale,Metalloid Solo Runner,Miguel Mendoza,Modelwave,Mr. Haselbain,Mynationshit,N.A.M.,Nigm,Norxprogram,Parallax View,Penélope,PSGirl,Proto70,Quinientosquince,Roc-1,Ruptur3,Shann X,Syntheticom,Talbot,Trestristestigres,Unborn,V-Robot,Varasone,Xpinvert,Systemic,DVS NME,Direct Control,Knightz of Bass,Digitizer,The Beat Club,Electro Nation,Le Syndicat Electronique,Nimoy,Imiafan,DJ Technician,Elevator Man,Morphogenetic,Noamm,Transpac,Half Mute,Kalcagni,Big City Lover,DJ Unisex,Self Learning System,TR_9009,UHF,ADRI.G,Luska,Gab.Gato,Jauzas the Shining,Franck Kartell,Superlauncher,Marco Bernardi".split(",");
+const WAIT="Mandroid,Manasyt,Volsoc,Hydraulix,Letroset,Volum,Dr. Schmidt,MAS 2008,TRV,AS1,Bitstream,Datassette,Dez Williams,Mat Carter,Si Begg,Autonomous Bass Heads,Invisibles Rockers Crew,Komarken Electronics,Robodrum,Nail,Andrew Red Hand,Anti Gravity Device,Kosmic Light Force,Nasty Boxes,Funkmaster Ozone,ReKab,Gesloten Cirkel,Lost Trax,Djedjotronic,Locked Club,Pip Williams,Koova,Ideograma,David Pasajero,Óscar LP,Radikal Komcept,Sentex,RTMN,DJ Elektra,Carlos Native,Irrational Language,Promising/Youngster,Pablo León,Aquatech,ArD2,B.A.S. Madrid,The Bandit,Black I.C.E.,Classic Decay,Crew Balance,Divaxonic,DJ Muerto,DJ Potas,Dr. Smoke,Ekis,Eduardo de la Calle,Electro Garden Conoly,Eleztrik Body,Javier Morillas,Lezpaziale,Metalloid Solo Runner,Miguel Mendoza,Modelwave,Mr. Haselbain,Mynationshit,N.A.M.,Nigm,Norxprogram,Parallax View,Penélope,PSGirl,Proto70,Quinientosquince,Roc-1,Ruptur3,Shann X,Syntheticom,Talbot,Trestristestigres,Unborn,V-Robot,Varasone,Xpinvert,Systemic,DVS NME,Direct Control,Knightz of Bass,Digitizer,The Beat Club,Electro Nation,Le Syndicat Electronique,Nimoy,Imiafan,DJ Technician,Elevator Man,Morphogenetic,Noamm,Transpac,Half Mute,Kalcagni,Big City Lover,DJ Unisex,Self Learning System,TR_9009,UHF,ADRI.G,Luska,Gab.Gato,Superlauncher,Marco Bernardi,Geistform,Alavux,Datacrashrobot,Matt Whitehead,Signal Type".split(",");
 /* Other names, kept as text because they are techno, house, one-offs or not checked */
 const AKA={doppler:"Gerald Donald's other names include Heinrich Mueller, Rudolf Klorzeiger, Dataphysix, Black Replica, Daughter Produkt, Dark Body Parameter, Avina Vishnu, Flexitone",drexciya:"James Stinson and Gerald Donald",advent:"G Flame & Mr. G, Soul Destroyaz, Man Made, Innersound, The Subjective, Manuel and Clive, The Cisco Kid (mostly techno)",model500:"Infiniti, X-Ray, Audio Tech, Model 600 (mostly techno)",optic:"KT-19941, Black Tokyo, Frequency",aux88:"Aux Men, and Black Tokyo with Blak Tony",adult:"Plasma Co., Artificial Material",rother:"Psi Performer, Family Lounge, Lord Sheper, Telekraft",dmxkrew:"EDMX, Bass Potato, 101 Force, Chester Louis III, David Michael Cross, House of Brakes",if:"Beverly Hills 808303, HOTT, Interr-Ference, Jungian Archetype",legowelt:"Smackos, Squadra Blanco, Salamandos, Chicago Shags, Macho Cat Garage, and dozens more",luke:"Achilles, Freezy Freeze, Karl Lindh, Dudes 303, Monkeyshop, Stilleben Soundsystem",versalife:"Conforce, Hexagon, Silent Harbour, Vernon Felicity",vc118a:"Mohlao, Multicast Dynamics",finlow:"Random Factor, Scarletron, Black Labs",bassjunkie:"Model Citizens, The Brink, The Resonance Committee",exaltics:"Robert Heise",alekstark:"Khosmaker, Elektrosher, Afterfuture, Invisible Man, and Star Whores with Moockie",divider:"Cage, Psiloc, Shadow Runner, Unknown Driver",darkvektor:"Crew Balance",univac:"Geistform",koa:"DJ Alex, Underrap",sdf:"C-System, 7053M4R14, Shökyo"};
+/* Compilations and label rosters, from their track lists: title|label|year|link|artists here|other names on it. They show who shares records and add nothing to influence. */
+const COMP=`From Beyond|Interdimensional Transmissions|1998|https://discogs.com/Various-From-Beyond/release/37130|if ectomorph godfather willweb soulodd lecar djk1|Sluts 'n' Strings, Krok, Shake, Synapse, Flexitone, 4E, Mike Paradinas
+Elektro Domésticos|Tu Pierdes|1998|https://www.discogs.com/release/154674-Various-Elektro-Dom%C3%A9sticos|alekstark wunsch sace2 zetaes teen hippaly carlitos arcade supercine|
+World Service (electro mix)|Mixed by Dave Clarke|2001|https://www.discogs.com/master/4113-Dave-Clarke-World-Service|djclarke rother tyrell adult japtel hacker dexter sirreal velcro djk1 decal zeta|MAS 2008, Atomic Nation, Da Halz, Digitek Intelligence Assassins, G.D. Luxxe
+Autobot|Satamile|2003|https://satamile.bandcamp.com/album/sat011-autobot-cd-compilation|ems scally decal scapeone freezie bolz airlock|Satamile
+Satamile roster|Satamile, New York||https://satamile.bandcamp.com/artists|ems freezie bolz airlock blotnik divider decal exzakt lowfish sirreal scally umwelt middlemen bassjunkie transparent scapeone|A1 People, Bytecon, illektrolab, Unn, Metroneem, Heuristic Audio
+Global Surveyor Phase 2|Dominance Electricity|2004|https://www.discogs.com/release/325295-Various-Global-Surveyor-Phase-2|dagobert dbs sbassship decal|Mandroid, MAS 2008, Gab.Gato, Prime Dominance, Supreme.ja, Two Lines, E-Control, Ko Lute
+World Service 2 (electro side)|Mixed by Dave Clarke|2005|https://www.discogs.com/master/43769-Dave-Clarke-World-Service-2|djclarke hacker dynarec tyrell advent imatran blotnik rother|Volsoc, Millimetric, David Carretta, RA-X, GDX, Mr. De'
+Cultivated Electronics EP 002|Cultivated Electronics|2008|https://www.discogs.com/release/1339299-Various-Cultivated-Electronics-EP-002|sync24 adj junq|Matt Whitehead
+Cultivated Electronics EP 004|Cultivated Electronics|2009|https://www.discogs.com/Various-Cultivated-Electronics-EP-004/release/1870145|scally sync24|Signal Type, Matt Whitehead
+Global Surveyor Phase 3|Dominance Electricity|2010|https://dominanceelectricity.bandcamp.com/album/global-surveyor-phase-3|djk1 dbs middlemen lektroid keenk gosub kalson sbassship blackford exaltics dagobert mesak|Gab.Gato, Direct Control, Weltwirtschaft, Audiogenetics, Supreme.ja, Varia, Phundamental
+Elektro Domésticos 2|Fundamental Records|2010|https://www.discogs.com/master/271985-Alek-Stark-Presents-Various-Elektro-Dom%C3%A9sticos-2|alekstark darkvektor negocius annie sdf unimate djhash replicante synthalien spanishrobots freezerockers activist vagon fastliner zuples ocp mokhardo atom jslop gallardo shorai mauri icebreaker meka neonwerk splitdj downrocks nfecto sace2|
+Elektro Domésticos 3|Fundamental Records|2011|https://www.discogs.com/release/3710612-Various-Alek-Stark-Presents-Elektro-Dom%C3%A9sticos-3-Digital-Edition|alekstark zerkalo activist scapeone mcc atom synthalien replicante velcro divider meka univac negocius groof sdf dbs nfecto djhash unimate calagad freezerockers mokhardo vagon shorai mauri zuples annie icebreaker fastliner ocp neonwerk|AS1, Proto70, Geistform, Classic Decay, Mr. Haselbain, Javier Morillas, Shann X, Ruptur3, Aquatech, Arkademode, Intranet
+The Electro Compendium|Anti-Social Network|2012|https://discogs.com/Various-The-Electro-Compendium/master/470501|scally r214 galaxian plant43 mesak dexorcist landstrumm radioactive sirreal adj clatterbox decal sync24 darkvektor scapeone cosmicforce korrupted blackford luke nter exaltics|Volsoc, DVS NME, Volum, Datassette, MANASYt, Dez Williams, Pip Williams, Datacrashrobot, Alavux, Matt Whitehead, The Wee DJs, R21
+World Electronix Volume 1|Cultivated Electronics|2012|https://cultivatedelectronics.bandcamp.com/album/world-electronix-volume-1|scally divider sync24 morphology|Deixis
+Bass Agenda Vol 1|Bass Agenda|2013|https://www.discogs.com/master/817467-Various-Bass-Agenda-Vol-1-The-Fight-Against-The-Mundane|exaltics kartell middlemen nter korrupted w1b0 scapeone sync24|Datacrashrobot, Alavux, Dexterous Numerics, R21, Romplex, Miotek, illektrolab, Das Muster
+Bass Agenda Vol 2|Bass Agenda|2014|https://bassagendarecordings.bandcamp.com/album/bass-agenda-vol-2-the-war-on-error-cd|willweb dynarec darkvektor dagobert|Robodrum, MicroControlUnit, Inkamera, Rogue Frequency
+Elektro Diktators Vol 1|New Flesh|2015|https://www.discogs.com/master/787668-Various-Elektro-Diktators-Vol1-The-French-Dissidents|dynarec kartell umwelt jauzas|
+Transhumanism|Bass Agenda|2016|https://bassagendarecordings.bandcamp.com/album/transhumanism-a-compilation-of-dutch-electro|w1b0 rxmode|TFHats, Slaves of Sinus
+Global Surveyor Phase 4|Dominance Electricity|2018|https://dominanceelectricity.bandcamp.com/album/global-surveyor-phase-4|heliopause dbs aux88 middlemen dibuz kalson rother keenk tekkazula patronen wilx amperclap tyraell scally casimir lowsat nter lektroid fleck adj pixl rauschen visonia|Robyrt Hecht, Hardfloor, Obsolete Robotics
+False Vacuum|Heinrich Mueller remixes, WéMè|2018|https://www.discogs.com/release/12570534-Heinrich-Mueller-False-Vacuum|doppler hacker advent stingray alekstark|Duplex, Tuxedomoon, Station Rose, Albert van Abbe
+Our Own Algorithm Vol 1|Distrito 91|2022|https://distrito91.bandcamp.com/album/our-own-algorithm-vol-1|soundsynthesis darkvektor|TR_9009, UHF
+Our Own Algorithm Vol 2|Distrito 91|2023|https://distrito91.bandcamp.com/album/our-own-algorithm-vol-2|vinuesa kafka hoax|DJ Unisex, Self Learning System
+False Vacuum Vol 2|Heinrich Mueller remixes, WéMè|2023|https://www.discogs.com/release/28269736-Heinrich-Mueller-False-Vacuum-Vol-2|doppler ultradyne exaltics jauzas advent|Duplex, Fasenuova, As One, White Car, Albert van Abbe`.split("\n").map(l=>{const[title,label,year,url,ids,rest]=l.split("|");return{title,label,year:+year,url,ids:ids.split(" "),rest:rest?rest.split(", "):[]}});
