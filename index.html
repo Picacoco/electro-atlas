@@ -28,7 +28,7 @@ h1{margin:0;font-size:24px;font-weight:800;font-stretch:125%;line-height:1.05;fl
 header input,header select{background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:42px;padding:0 10px;font-size:16px}
 header input{flex:1 1 150px;max-width:280px}
 header select{flex:0 1 200px}
-@media(max-width:820px){header{padding:8px 12px;gap:8px}h1{font-size:20px;flex:1}.seg button{padding:0 11px}header input{flex:1 1 40%;max-width:none}header select{flex:1 1 25%}}
+@media(max-width:820px){header{padding:8px 12px;gap:8px}h1{font-size:20px;flex:1 0 min-content;overflow-wrap:normal}.seg button{padding:0 11px}header input{flex:1 1 40%;max-width:none}header select{flex:1 1 25%}}
 </style>
 <header><h1>Electro atlas</h1>
 <div class="seg" id="views" role="group" aria-label="View"><button data-v="globe" aria-pressed="true">Globe</button><button data-v="lines" aria-pressed="false">Timeline</button><button data-v="list" aria-pressed="false">Ranking</button></div>
