@@ -68,7 +68,7 @@ aside h2{margin:0;font-size:32px;line-height:1.05;font-weight:800;font-stretch:1
 aside h3{margin:22px 0 4px;font-size:18px}
 aside p{margin:8px 0}
 .meta{color:var(--dim)}
-.row{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}.row .row{flex:none}details{border-top:1px solid var(--line);padding:2px 0}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font-weight:700;min-height:44px}summary small{display:block;font-weight:400;color:var(--dim);font-size:14px;margin-left:16px}details[open]{padding-bottom:8px}
+.row{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}.row .row{flex:none}details{border-top:1px solid var(--line);padding:2px 0}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font-weight:700;min-height:44px}summary small{display:block;font-weight:400;color:var(--dim);font-size:14px;margin-left:16px}details[open]{padding-bottom:8px}details a{color:inherit}
 @media(min-width:821px){#min{display:none}}
 .x{flex:none;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:none;padding:0 10px}
 .go a,.chip{display:inline-flex;align-items:center;min-height:42px;padding:0 12px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:6px;background:none;color:var(--ink);text-decoration:none;font-weight:600}
@@ -83,7 +83,7 @@ aside p{margin:8px 0}
 </style>
 <aside id="side"></aside>
 <script src="d3.min.js"></script>
-<script src="land.js"></script><script src="data.js?v=7"></script>
+<script src="land.js"></script><script src="data.js?v=8"></script>
 <script>
 {
 const $=s=>document.querySelector(s),cv=$('#cv'),cx=cv.getContext('2d'),TAU=Math.PI*2,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -183,7 +183,7 @@ const fit=()=>Math.max(.3,Math.min((W-20)/(LW+120),(H-30)/TH));
 // panel
 const bar=(l)=>`<span class="w" role="group" aria-label="Weight ${l.w} of 5">${[1,2,3,4,5].map(i=>`<button data-l="${l.key}" data-w="${i}" aria-label="Set weight ${i}"><i style="${i<=l.w?`background:${l.A.c};border-color:${l.A.c}`:''}"></i></button>`).join('')}</span>`;
 const row=(l,o)=>{const s=SRC[l.src],kind=l.w!==l.w0?`Your weight (was ${l.w0}). `:'';return`<div class="lk"><button data-go="${o.id}">${esc(o.name)}</button>${bar(l)}<small>${kind}${l.why?esc(l.why)+'. ':''}${s?`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`:l.k?'':'Judged by style and scene, no source yet.'}</small></div>`};
-const recs=a=>{const cs=compsOf(a.id).sort((x,y)=>(x.year||0)-(y.year||0));if(!cs.length)return'';const n=new Set(cs.flatMap(c=>c.ids)).size-1;return`<h3>On the same records</h3><p class="meta">${n} ${n===1?'artist':'artists'} here through ${cs.length} ${cs.length===1?'compilation or label':'compilations and labels'}. Dotted lines on the map. Sharing a record adds no influence.</p>${cs.map(c=>`<details${cs.length===1?' open':''}><summary>${esc(c.title)}<small>${esc(c.label)}${c.year?', '+c.year:''}</small></summary>${c.ids.filter(i=>i!==a.id).map(i=>`<button class="chip" data-go="${i}">${esc(N.get(i).name)}</button>`).join('')}<p class="meta">${c.rest.length?`Also on it, not placed yet: ${c.rest.map(esc).join(', ')}. `:''}<a href="${c.url}" target="_blank" rel="noopener">See the source</a></p></details>`).join('')}`};
+const recs=a=>{const cs=compsOf(a.id).sort((x,y)=>(x.year||0)-(y.year||0));if(!cs.length)return'';const n=new Set(cs.flatMap(c=>c.ids)).size-1;return`<h3>On the same records</h3><p class="meta">${n} ${n===1?'artist':'artists'} here through ${cs.length} ${cs.length===1?'compilation or label':'compilations and labels'}. Dotted lines on the map. Sharing a record adds no influence.</p>${cs.map(c=>`<details${cs.length===1?' open':''}><summary>${esc(c.title)}<small>${esc(c.label)}${c.year?', '+c.year:''}</small></summary>${c.ids.filter(i=>i!==a.id).map(i=>`<button class="chip" data-go="${i}">${esc(N.get(i).name)}</button>`).join('')}<p class="meta">${c.rest.length?`Also on this record, but not on the map yet because their city is unknown: ${c.rest.map(n=>`<a href="https://www.discogs.com/search/?q=${encodeURIComponent(n)}&type=artist" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}. `:''}This may not be everyone on it. <a href="${c.url}" target="_blank" rel="noopener">See the source</a></p></details>`).join('')}`};
 const fam=a=>{const ids=[...new Set(L.filter(l=>l.k==='p'&&(l.a===a.id||l.b===a.id)).map(l=>l.a===a.id?l.b:l.a))].map(i=>N.get(i)).sort((x,y)=>x.year-y.year),t=AKA[a.id];return ids.length||t?`<h3>Same people, other names</h3>${ids.map(x=>`<button class="chip" data-go="${x.id}">${esc(x.name)}</button>`).join('')}${t?`<p class="meta">Also: ${esc(t)}.</p>`:''}`:''};
 function cityPanel(){const c=CT.get(city),as=c.arts.filter(vis),sent={},got={};let inn=0;for(const l of L){if(!vis(l.A)||!vis(l.B))continue;const a=l.A.city,b=l.B.city;if(a===city&&b===city)inn++;else if(a===city)sent[b]=(sent[b]||0)+l.w;else if(b===city)got[a]=(got[a]||0)+l.w}
  const top=o=>Object.entries(o).sort((x,y)=>y[1]-x[1]).slice(0,6).map(([n])=>`<button class="chip" data-city="${esc(n)}">${esc(n)}</button>`).join('');
