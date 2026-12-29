@@ -340,7 +340,28 @@ haselbain|Mr. Haselbain|Madrid?|2011?|spain|Desierto de Piedra|On Elektro Domés
 ideograma|Ideograma|Madrid?|2010?|spain|AFU|On Semántica and Microm. In Electro Empire's list of Spanish artists.
 mynationshit|Mynationshit|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists.
 nigm|Nigm|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists.
-drsmoke|Dr. Smoke|Madrid|2010?|spain||Óscar Mulero, better known for techno. In Electro Empire's list of Spanish artists.`.split("\n").map(l=>{const[id,name,city,year,scene,track,note]=l.split("|");return{id,name,city:city.replace("?",""),cq:city.endsWith("?"),year:parseInt(year),by:year.endsWith("?"),scene,track,note}});
+drsmoke|Dr. Smoke|Madrid|2010?|spain||Óscar Mulero, better known for techno. In Electro Empire's list of Spanish artists.
+ard2|ArD2|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+basmadrid|B.A.S. Madrid|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+bandit|The Bandit|Madrid?|2010?|spain||On Microm V/A Vol One. In Electro Empire's list of Spanish artists, 2010.
+crewbalance|Crew Balance|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+divaxonic|Divaxonic|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+djmuerto|DJ Muerto|Madrid?|2010?|spain||Also Arcanoid. In Electro Empire's list of Spanish artists, 2010.
+djpotas|DJ Potas|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+ekis|Ekis|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+eleztrik|Eleztrik Body|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+metalloid|Metalloid Solo Runner|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+mmendoza|Miguel Mendoza|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+modelwave|Modelwave|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+nam|N.A.M.|Madrid?|2013?|spain||In Electro Empire's list of Spanish artists, 2013.
+norxprogram|Norxprogram|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+parallaxview|Parallax View|Madrid?|2010?|spain||Also Carmen Electro. In Electro Empire's list of Spanish artists, 2010.
+penelope|Penélope|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+psgirl|PSGirl|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+roc1|Roc-1|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+trestristes|Trestristestigres|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+unborn|Unborn|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.
+vrobot|V-Robot|Madrid?|2010?|spain||In Electro Empire's list of Spanish artists, 2010.`.split("\n").map(l=>{const[id,name,city,year,scene,track,note]=l.split("|");return{id,name,city:city.replace("?",""),cq:city.endsWith("?"),year:parseInt(year),by:year.endsWith("?"),scene,track,note}});
 const LINK=`kraftwerk>ymo|2
 kraftwerk>numan|2
 moroder>ymo|2
@@ -905,7 +926,7 @@ sync24>signaltype|5|p|wsig|Sync 24 and Matt Whitehead
 mattw>signaltype|5|p|wsig|Sync 24 and Matt Whitehead
 directcontrol>kalson|2|d|dsol|Played on Solarni Sistem`.split("\n").map(l=>{const[p,w,k,src,why]=l.split("|"),[a,b]=p.split(">");return{a,b,w:+w,w0:+w,k:k||"",src:src||"",why:why||""}});
 /* Named in the forums and guides, but city, date or lineage not confirmed yet */
-const WAIT="Hydraulix,Letroset,TRV,Bitstream,Mat Carter,Si Begg,Autonomous Bass Heads,Invisibles Rockers Crew,Komarken Electronics,Robodrum,Nail,Andrew Red Hand,Anti Gravity Device,Kosmic Light Force,Nasty Boxes,ReKab,Gesloten Cirkel,Lost Trax,Djedjotronic,Locked Club,Koova,David Pasajero,Óscar LP,Radikal Komcept,Sentex,RTMN,DJ Elektra,Carlos Native,Irrational Language,Promising/Youngster,Pablo León,Aquatech,ArD2,B.A.S. Madrid,The Bandit,Black I.C.E.,Classic Decay,Crew Balance,Divaxonic,DJ Muerto,DJ Potas,Ekis,Eduardo de la Calle,Electro Garden Conoly,Eleztrik Body,Lezpaziale,Metalloid Solo Runner,Miguel Mendoza,Modelwave,N.A.M.,Norxprogram,Parallax View,Penélope,PSGirl,Quinientosquince,Roc-1,Ruptur3,Shann X,Syntheticom,Talbot,Trestristestigres,Unborn,V-Robot,Varasone,Xpinvert,Systemic,Digitizer,The Beat Club,Le Syndicat Electronique,Nimoy,Imiafan,DJ Technician,Elevator Man,Morphogenetic,Noamm,Transpac,Half Mute,Kalcagni,Big City Lover,DJ Unisex,Self Learning System,TR_9009,ADRI.G,Luska,Marco Bernardi".split(",");
+const WAIT="Hydraulix,Letroset,TRV,Bitstream,Mat Carter,Si Begg,Autonomous Bass Heads,Invisibles Rockers Crew,Komarken Electronics,Robodrum,Nail,Andrew Red Hand,Anti Gravity Device,Kosmic Light Force,Nasty Boxes,ReKab,Gesloten Cirkel,Lost Trax,Djedjotronic,Locked Club,Koova,David Pasajero,Óscar LP,Radikal Komcept,Sentex,RTMN,DJ Elektra,Carlos Native,Irrational Language,Promising/Youngster,Pablo León,Aquatech,Black I.C.E.,Classic Decay,Eduardo de la Calle,Electro Garden Conoly,Lezpaziale,Quinientosquince,Ruptur3,Shann X,Syntheticom,Talbot,Varasone,Xpinvert,Systemic,Digitizer,The Beat Club,Le Syndicat Electronique,Nimoy,Imiafan,DJ Technician,Elevator Man,Morphogenetic,Noamm,Transpac,Half Mute,Kalcagni,Big City Lover,DJ Unisex,Self Learning System,TR_9009,ADRI.G,Luska,Marco Bernardi".split(",");
 /* Other names, kept as text because they are techno, house, one-offs or not checked */
 const AKA={doppler:"Gerald Donald's other names include Heinrich Mueller, Rudolf Klorzeiger, Dataphysix, Black Replica, Daughter Produkt, Dark Body Parameter, Avina Vishnu, Flexitone",drexciya:"James Stinson and Gerald Donald",advent:"G Flame & Mr. G, Soul Destroyaz, Man Made, Innersound, The Subjective, Manuel and Clive, The Cisco Kid (mostly techno)",model500:"Infiniti, X-Ray, Audio Tech, Model 600 (mostly techno)",optic:"KT-19941, Black Tokyo, Frequency",aux88:"Aux Men, and Black Tokyo with Blak Tony",adult:"Plasma Co., Artificial Material",rother:"Psi Performer, Family Lounge, Lord Sheper, Telekraft",dmxkrew:"EDMX, Bass Potato, 101 Force, Chester Louis III, David Michael Cross, House of Brakes",if:"Beverly Hills 808303, HOTT, Interr-Ference, Jungian Archetype",legowelt:"Smackos, Squadra Blanco, Salamandos, Chicago Shags, Macho Cat Garage, and dozens more",luke:"Achilles, Freezy Freeze, Karl Lindh, Dudes 303, Monkeyshop, Stilleben Soundsystem",versalife:"Conforce, Hexagon, Silent Harbour, Vernon Felicity",vc118a:"Mohlao, Multicast Dynamics",finlow:"Random Factor, Scarletron, Black Labs",bassjunkie:"Model Citizens, The Brink, The Resonance Committee",exaltics:"Robert Heise",alekstark:"Khosmaker, Elektrosher, Afterfuture, Invisible Man, and Star Whores with Moockie",divider:"Cage, Psiloc, Shadow Runner, Unknown Driver",darkvektor:"Crew Balance",univac:"Geistform",koa:"DJ Alex, Underrap",sdf:"C-System, 7053M4R14, Shökyo"};
 /* Compilations and label rosters, from their track lists: title|label|year|link|artists here|other names on it. They show who shares records and add nothing to influence. */
@@ -934,5 +955,5 @@ Our Own Algorithm Vol 2|Distrito 91|2023|https://distrito91.bandcamp.com/album/o
 False Vacuum Vol 2|Heinrich Mueller remixes, WéMè|2023|https://www.discogs.com/release/28269736-Heinrich-Mueller-False-Vacuum-Vol-2|doppler ultradyne exaltics jauzas advent|Duplex, Fasenuova, As One, White Car, Albert van Abbe
 Theme of Electro Empire|12-inch|2003|https://technobass.substack.com/p/gabgato|gabgato splitdj blackford|
 Cuentos Futuros|Aspecto Humano|2024|https://aspectohumano.bandcamp.com/album/ah013-various-cuentos-futuros|darkvektor colomer siarem gravedad|
-Microm V/A Vol One|Microm|2025|https://www.meltingpot-records.net/producto/v-a-vol-one-microm-records-48/|negocius colomer allumynd vema ideograma|The Bandit, Virtual Management
+Microm V/A Vol One|Microm|2025|https://www.meltingpot-records.net/producto/v-a-vol-one-microm-records-48/|negocius colomer allumynd vema ideograma bandit|Virtual Management
 Global Surveyor Phase 1|Dominance Electricity|1998|https://dominanceelectricity.bandcamp.com/album/global-surveyor-phase-1|primedom dagobert|`.split("\n").map(l=>{const[title,label,year,url,ids,rest]=l.split("|");return{title,label,year:+year,url,ids:ids.split(" "),rest:rest?rest.split(", "):[]}});
