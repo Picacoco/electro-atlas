@@ -22,6 +22,8 @@ id|name|city|year|scene|start with|note
 from>to|weight 1-5|kind|source|why
 ```
 
+A `?` after the city means it is still to confirm, and after the year means "on record by".
+
 There is no build step. Open `index.html` through any web server.
 
 ## Credits
