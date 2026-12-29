@@ -138,7 +138,7 @@ function curve(l,pj){const A=l.A,B=l.B,out=[],bow=Math.min(.55,l.d*.35);const dx
   if(m>0){const x0=tx+A.lx*tz,y0=ty+A.ly*tz,x1=tx+B.lx*tz,y1=ty+B.ly*tz,s=t*t*(3-2*t),qx=x0+(x1-x0)*t,qy=y0+(y1-y0)*s-(A.li===B.li?18*tz*k:0);if(m===1){gx=qx;gy=qy}else{gx+=(qx-gx)*m;gy+=(qy-gy)*m}z=Math.max(z,m)}
   out.push([gx,gy,z])}
  return out}
-function land(rad){if(gz>3.5&&!window.TILES&&!land.asked){land.asked=1;const e=document.createElement('script');e.src='map50.js';e.onload=()=>{for(const t of window.TILES){t.v=vec(t[0],t[1]);for(const k of[2,3])t[k]=t[k].map(r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push(vec(r[i]/100,r[i+1]/100));return o})}dirty=true};document.head.append(e)}
+function land(rad){if(gz>3.5&&!window.TILES&&!land.asked){land.asked=1;const e=document.createElement('script');e.src='map50.js?v=2';e.onload=()=>{for(const t of window.TILES){t.v=vec(t[0],t[1]);for(const k of[2,3])t[k]=t[k].map(r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push(vec(r[i]/100,r[i+1]/100));return o})}dirty=true};document.head.append(e)}
  cx.fillStyle='#1f1e1c';if(rad>Math.hypot(W,H))cx.fillRect(0,0,W,H);else{cx.beginPath();cx.arc(W/2,H/2,rad,0,TAU);cx.fill()}
  cx.fillStyle='#4a4742';
  if(gz<=3.5||!window.TILES){cx.beginPath();d3.geoPath(d3.geoOrthographic().rotate(rot).scale(rad).translate([W/2,H/2]).clipAngle(90).precision(.6),cx)(LAND);cx.fill();return}
